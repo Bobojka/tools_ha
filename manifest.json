@@ -1,0 +1,12 @@
+{
+  "domain": "bobojka_tools",
+  "name": "Tools",
+  "version": "0.1.0",
+  "config_flow": true,
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "documentation": "https://github.com/Bobojka/tools_ha",
+  "issue_tracker": "https://github.com/Bobojka/tools_ha/issues",
+  "requirements": [],
+  "codeowners": []
+}

@@ -1,0 +1,74 @@
+import_todo:
+  fields:
+    source:
+      required: true
+      selector:
+        entity:
+          domain: todo
+    slug:
+      example: nr-meniu-2027
+      selector:
+        text:
+    title:
+      example: НР меню 2027
+      selector:
+        text:
+    include_completed:
+      default: false
+      selector:
+        boolean:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: bobojka_tools
+
+create_page:
+  fields:
+    kind:
+      required: true
+      default: list
+      selector:
+        select:
+          translation_key: kind
+          options: [list, poll, matrix]
+    title:
+      required: true
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: bobojka_tools
+
+create_share_link:
+  fields:
+    slug:
+      required: true
+      example: nr-meniu-2027
+      selector:
+        text:
+    role:
+      default: contributor
+      selector:
+        select:
+          translation_key: role
+          options: [viewer, contributor, editor]
+    label:
+      selector:
+        text:
+    days:
+      selector:
+        number:
+          min: 1
+          max: 3650
+          mode: box
+    max_uses:
+      selector:
+        number:
+          min: 1
+          max: 1000
+          mode: box
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: bobojka_tools

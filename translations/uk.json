@@ -1,0 +1,141 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Підключити Tools",
+        "description": "Токен створи в Tools: Акаунт → Токени API. Списки й дії йтимуть від імені власника токена.",
+        "data": {
+          "url": "Адреса",
+          "token": "Токен API"
+        },
+        "data_description": {
+          "url": "Лише адреса сайту, напр. https://tools.bobojkuku.uno"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Новий токен",
+        "description": "Токен для {url} більше не діє. Створи новий у Tools.",
+        "data": {
+          "token": "Токен API"
+        }
+      },
+      "reconfigure": {
+        "title": "Змінити адресу чи токен",
+        "data": {
+          "url": "Адреса",
+          "token": "Токен API"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Tools не відповідає за цією адресою.",
+      "invalid_auth": "Токен не підходить.",
+      "bad_url": "Адреса має починатися з http:// або https://"
+    },
+    "abort": {
+      "already_configured": "Цей користувач Tools уже підключений.",
+      "reauth_successful": "Токен оновлено.",
+      "reconfigure_successful": "Збережено."
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "list": "Спільний список",
+        "poll": "Опитування",
+        "matrix": "Матриця"
+      }
+    },
+    "role": {
+      "options": {
+        "viewer": "Лише перегляд",
+        "contributor": "Учасник (голосує, додає своє)",
+        "editor": "Редактор (змінює все)"
+      }
+    }
+  },
+  "services": {
+    "import_todo": {
+      "name": "Імпорт todo-списку",
+      "description": "Скопіювати пункти наявного списку HA у спільний список Tools (новий або наявний). Далі працюй з новою сутністю todo від Tools.",
+      "fields": {
+        "source": {
+          "name": "Звідки",
+          "description": "Сутність todo в HA."
+        },
+        "slug": {
+          "name": "Куди (адреса)",
+          "description": "Наявний список у Tools. Порожньо — створити новий."
+        },
+        "title": {
+          "name": "Назва нового списку",
+          "description": "Порожньо — як у джерела."
+        },
+        "include_completed": {
+          "name": "Разом із виконаними",
+          "description": "Перенести й позначені пункти."
+        },
+        "config_entry_id": {
+          "name": "Підключення",
+          "description": "Якщо підключено кількох користувачів."
+        }
+      }
+    },
+    "create_page": {
+      "name": "Нова сторінка",
+      "description": "Створити сторінку в Tools; повертає адресу.",
+      "fields": {
+        "kind": {
+          "name": "Тип",
+          "description": "Список, опитування чи матриця."
+        },
+        "title": {
+          "name": "Назва",
+          "description": "Назва сторінки."
+        },
+        "config_entry_id": {
+          "name": "Підключення",
+          "description": "Якщо підключено кількох користувачів."
+        }
+      }
+    },
+    "create_share_link": {
+      "name": "Посилання-ключ",
+      "description": "Посилання для людей без акаунта (лише власник сторінки). Повертає url — його можна надіслати через Smart Notify.",
+      "fields": {
+        "slug": {
+          "name": "Сторінка (адреса)",
+          "description": "Адреса сторінки в Tools."
+        },
+        "role": {
+          "name": "Роль",
+          "description": "Що можна робити за посиланням."
+        },
+        "label": {
+          "name": "Підпис",
+          "description": "Для себе, напр. «гості НР»."
+        },
+        "days": {
+          "name": "Діє днів",
+          "description": "Порожньо — безстроково."
+        },
+        "max_uses": {
+          "name": "Скільки людей",
+          "description": "Порожньо — без ліміту."
+        },
+        "config_entry_id": {
+          "name": "Підключення",
+          "description": "Якщо підключено кількох користувачів."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "api_error": {
+      "message": "Tools: {error}"
+    },
+    "not_loaded": {
+      "message": "Tools не підключено."
+    }
+  }
+}

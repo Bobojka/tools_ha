@@ -1,0 +1,7 @@
+{
+  "services": {
+    "import_todo": { "service": "mdi:import" },
+    "create_page": { "service": "mdi:file-document-plus-outline" },
+    "create_share_link": { "service": "mdi:link-variant-plus" }
+  }
+}
